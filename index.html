@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Spot a Scam Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 bg-gray-100">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden p-6 sm:p-8">
+        <!-- Title -->
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-gray-900 mb-8 leading-tight">
+            How to Spot a Scam Website in 30 Seconds
+        </h1>
+
+        <!-- Comparison Section -->
+        <div class="flex flex-col sm:flex-row justify-between items-stretch gap-6 mb-8">
+            <!-- Fake Website Example -->
+            <div class="flex-1 bg-red-50 p-4 rounded-2xl border-2 border-red-400 flex flex-col items-center text-center shadow-md">
+                <span class="text-6xl mb-3">🚫</span>
+                <h2 class="text-xl font-bold text-red-700 mb-2">Fake Website Example</h2>
+                <div class="w-full bg-white rounded-xl p-3 shadow-inner flex items-center justify-center">
+                    <span class="text-sm sm:text-base font-semibold text-red-500 break-all">zenithbnk.com</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-2">No padlock icon on the browser bar</p>
+                <img src="https://placehold.co/150x80/FFCDD2/D32F2F?text=No+Padlock" alt="No Padlock Icon" class="mt-4 rounded-lg">
+            </div>
+
+            <!-- Real Website Example -->
+            <div class="flex-1 bg-green-50 p-4 rounded-2xl border-2 border-green-400 flex flex-col items-center text-center shadow-md">
+                <span class="text-6xl mb-3">✅</span>
+                <h2 class="text-xl font-bold text-green-700 mb-2">Real Website Example</h2>
+                <div class="w-full bg-white rounded-xl p-3 shadow-inner flex items-center justify-center">
+                    <span class="text-sm sm:text-base font-semibold text-green-700 break-all">zenithbank.com</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-2 flex items-center justify-center">
+                    <span class="text-xl mr-1">🔒</span> Visible padlock icon
+                </p>
+                <img src="https://placehold.co/150x80/C8E6C9/388E3C?text=Padlock+Icon" alt="Padlock Icon" class="mt-4 rounded-lg">
+            </div>
+        </div>
+
+        <!-- Tip Section -->
+        <div class="bg-blue-100 p-5 rounded-2xl text-center shadow-lg mb-6 border-2 border-blue-400">
+            <p class="text-base sm:text-lg font-extrabold text-blue-800 leading-snug">
+                Check the URL, Look for <span class="text-xl">🔒</span>, Search the Name — <span class="text-green-700">Stay Safe Online</span>
+            </p>
+        </div>
+
+        <!-- Gemini API Scam Detector Feature -->
+        <div class="bg-purple-50 p-5 rounded-2xl text-center shadow-lg mb-6 border-2 border-purple-400">
+            <h2 class="text-xl font-bold text-purple-700 mb-4">✨ General Scam Detector ✨</h2>
+            <textarea id="scamInput" class="w-full p-3 rounded-lg border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3" placeholder="Paste a suspicious URL or message here..."></textarea>
+            <button id="detectScamBtn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+                Analyze for Scams
+            </button>
+            <div id="loadingIndicatorGeneral" class="mt-4 text-purple-600 font-semibold hidden">Analyzing...</div>
+            <div id="scamResult" class="mt-4 p-3 rounded-lg font-semibold text-lg hidden"></div>
+        </div>
+
+        <!-- Gemini API Phishing Email Analyzer Feature -->
+        <div class="bg-indigo-50 p-5 rounded-2xl text-center shadow-lg mb-6 border-2 border-indigo-400">
+            <h2 class="text-xl font-bold text-indigo-700 mb-4">✨ Phishing Email Analyzer ✨</h2>
+            <textarea id="emailInput" class="w-full p-3 rounded-lg border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="5" placeholder="Paste the full content of a suspicious email here..."></textarea>
+            <button id="analyzeEmailBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105 shadow-lg">
+                Analyze Email
+            </button>
+            <div id="loadingIndicatorEmail" class="mt-4 text-indigo-600 font-semibold hidden">Analyzing...</div>
+            <div id="emailResult" class="mt-4 p-3 rounded-lg font-semibold text-lg hidden"></div>
+        </div>
+
+
+        <!-- Footer -->
+        <p class="text-xs sm:text-sm text-gray-500 text-center mt-4 font-semibold">
+            #CyberNaijaAlert | Stay Sharp. Stay Safe.
+        </p>
+    </div>
+
+    <script>
+        // --- General Scam Detector Logic ---
+        document.getElementById('detectScamBtn').addEventListener('click', async () => {
+            const scamInput = document.getElementById('scamInput').value.trim();
+            const loadingIndicator = document.getElementById('loadingIndicatorGeneral');
+            const scamResult = document.getElementById('scamResult');
+
+            if (!scamInput) {
+                scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-yellow-100 text-yellow-800';
+                scamResult.textContent = 'Please enter a URL or message to analyze.';
+                scamResult.classList.remove('hidden');
+                return;
+            }
+
+            loadingIndicator.classList.remove('hidden');
+            scamResult.classList.add('hidden');
+            scamResult.textContent = ''; // Clear previous results
+
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: `Analyze the following text/URL for potential scam indicators and explain why it might be a scam or not. Provide a concise response. If it's likely a scam, explain why. If it's likely legitimate, explain why. Input: ${scamInput}` }] });
+
+            const payload = { contents: chatHistory };
+            const apiKey = ""; // Canvas will automatically provide this
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            // Implement exponential backoff for API calls
+            const MAX_RETRIES = 5;
+            let retryCount = 0;
+            let delay = 1000; // 1 second
+
+            while (retryCount < MAX_RETRIES) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429) { // Too many requests
+                        retryCount++;
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2; // Exponential backoff
+                        continue;
+                    }
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        scamResult.classList.remove('hidden');
+                        if (text.toLowerCase().includes('scam') || text.toLowerCase().includes('fraud') || text.toLowerCase().includes('suspicious') || text.toLowerCase().includes('phishing')) {
+                            scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                        } else {
+                            scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-green-100 text-green-800';
+                        }
+                        scamResult.textContent = text;
+                    } else {
+                        scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-yellow-100 text-yellow-800';
+                        scamResult.textContent = 'Could not analyze the input. Please try again.';
+                    }
+                    break; // Exit loop on successful response
+                } catch (error) {
+                    scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                    scamResult.textContent = 'An error occurred during analysis.';
+                    console.error('Fetch error:', error);
+                    break; // Exit loop on unexpected error
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            }
+            if (retryCount === MAX_RETRIES) {
+                scamResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                scamResult.textContent = 'Failed to analyze after multiple retries. Please try again later.';
+            }
+        });
+
+        // --- Phishing Email Analyzer Logic ---
+        document.getElementById('analyzeEmailBtn').addEventListener('click', async () => {
+            const emailInput = document.getElementById('emailInput').value.trim();
+            const loadingIndicator = document.getElementById('loadingIndicatorEmail');
+            const emailResult = document.getElementById('emailResult');
+
+            if (!emailInput) {
+                emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-yellow-100 text-yellow-800';
+                emailResult.textContent = 'Please paste email content to analyze.';
+                emailResult.classList.remove('hidden');
+                return;
+            }
+
+            loadingIndicator.classList.remove('hidden');
+            emailResult.classList.add('hidden');
+            emailResult.textContent = ''; // Clear previous results
+
+            let chatHistory = [];
+            chatHistory.push({ role: "user", parts: [{ text: `Analyze the following email content for phishing indicators (e.g., suspicious sender, urgent tone, grammatical errors, generic greetings, requests for personal info/clicks). Explain any detected red flags and advise on whether it's safe or not. Provide a concise response. Email content: ${emailInput}` }] });
+
+            const payload = { contents: chatHistory };
+            const apiKey = ""; // Canvas will automatically provide this
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            // Implement exponential backoff for API calls
+            const MAX_RETRIES = 5;
+            let retryCount = 0;
+            let delay = 1000; // 1 second
+
+            while (retryCount < MAX_RETRIES) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429) { // Too many requests
+                        retryCount++;
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2; // Exponential backoff
+                        continue;
+                    }
+
+                    const result = await response.json();
+
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        emailResult.classList.remove('hidden');
+                        if (text.toLowerCase().includes('scam') || text.toLowerCase().includes('phishing') || text.toLowerCase().includes('suspicious') || text.toLowerCase().includes('fraud')) {
+                            emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                        } else {
+                            emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-green-100 text-green-800';
+                        }
+                        emailResult.textContent = text;
+                    } else {
+                        emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-yellow-100 text-yellow-800';
+                        emailResult.textContent = 'Could not analyze the email. Please try again.';
+                    }
+                    break; // Exit loop on successful response
+                } catch (error) {
+                    emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                    emailResult.textContent = 'An error occurred during analysis.';
+                    console.error('Fetch error:', error);
+                    break; // Exit loop on unexpected error
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            }
+            if (retryCount === MAX_RETRIES) {
+                emailResult.className = 'mt-4 p-3 rounded-lg font-semibold text-lg bg-red-100 text-red-800';
+                emailResult.textContent = 'Failed to analyze email after multiple retries. Please try again later.';
+            }
+        });
+    </script>
+</body>
+</html>
